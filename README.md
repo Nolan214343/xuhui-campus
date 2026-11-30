@@ -1,20 +1,19 @@
-# 徐汇中学同学聊天
+# 同学动态
 
-面向徐汇中学同学的非官方邀请制文字聊天室。输入昵称后创建房间，把邀请链接分享给同学。对方打开链接填写昵称即可加入。昵称由参与者自行设置。每个人须保持网页在线，消息只显示在本次页面会话中。
+面向徐汇中学同学的非官方公开动态社区，包含文字动态、四个话题、搜索、按时间或本页热度排序、评论预览和赞数。
 
-## 发布和本地预览
+## 发布与互动
 
-GitHub Pages 发布源为 `main` 分支根目录，入口为 `index.html`。网页使用 [Trystero](https://trystero.dev/) 建立浏览器之间的 WebRTC 数据通道；其公共 Nostr 中继交换加密的连接信令。消息在连接后的浏览器之间传输。公共中继连通性与本地网络条件会影响建立连接。
+GitHub Pages 提供网页，当前仓库的 GitHub Issues 储存公开动态和评论。网页读取标题形如 `动态｜日常｜正文摘要` 的开放 Issue，支持 `日常`、`学习`、`兴趣`、`活动` 四种话题。
 
-在项目根目录启动本地预览服务。
+在网页输入内容后，点击「去 GitHub 发布」，会打开预填好的 Issue 草稿。登录自己的 GitHub 账号并提交后，回到动态页刷新。评论和点赞在 GitHub 原帖操作，发布者可在原帖编辑。关闭该 Issue 后，动态将从网站信息流移除。仓库维护者可用 GitHub 自带的管理功能处理帖子和评论。
+
+## 本地预览
+
+在项目根目录运行以下命令，然后访问[本地预览](http://127.0.0.1:8761/)。预览默认读取同一个公开仓库，测试时无需提交真实帖子。
 
 ```powershell
 pwsh.exe -NoLogo -NoProfile -Command "python -m http.server 8761 --bind 127.0.0.1"
 ```
 
-打开 [本地预览](http://127.0.0.1:8761/)，用两组浏览器会话和同一个邀请链接验证双向消息。生产页面必须通过 HTTPS 加载。
-
-## 第三方素材与代码
-
-- `assets/chongsi.webp` 由[韩笃一的崇思楼照片](https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG)缩放并转码，沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授权。
-- `assets/vendor/` 内包含 `trystero@0.27.0` 的浏览器 ESM 包及其依赖许可。包由 esbuild 编译，页面直接从本仓库加载。
+生产网页由 GitHub Pages 从 `main` 分支根目录发布。浏览器使用公开读取 API，所有写入均通过 GitHub 网页完成。

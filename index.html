@@ -3,95 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="徐汇中学同学聊天。用昵称创建聊天房，或通过同学分享的邀请链接加入。">
-  <meta name="theme-color" content="#f5f1e9">
-  <meta name="referrer" content="no-referrer">
-  <title>徐汇中学同学聊天</title>
-  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <meta name="description" content="同学动态，分享校园日常、学习心得、兴趣和活动。">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>同学动态</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./chat.mjs"></script>
+  <script type="module" src="./feed.mjs"></script>
 </head>
 <body>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="./" aria-label="徐汇中学同学聊天首页">
-        <span class="mark" aria-hidden="true">汇</span>
-        <span><strong>徐汇中学同学聊天</strong><small>邀请制 · 非校方平台</small></span>
-      </a>
-      <button id="leave-room" class="button button-outline" type="button" hidden>退出房间</button>
+  <a class="skip-link" href="#timeline">跳到动态</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">同</span><span><strong>同学动态</strong><small>徐汇中学同学社区</small></span></a>
+      <form id="search-form" class="search-form" role="search">
+        <label class="visually-hidden" for="search">搜索动态</label>
+        <input id="search" type="search" maxlength="80" placeholder="搜索动态或作者" autocomplete="off">
+        <button class="button button-light" type="submit">搜索</button>
+      </form>
+      <button class="button button-accent open-composer" type="button">发动态</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="lobby" class="landing" aria-labelledby="lobby-title">
-      <div class="landing-main">
-        <h1 id="lobby-title">同学聊天室</h1>
-        <p class="intro">取个昵称，建个房间，就能邀请同学来聊。</p>
-        <form id="lobby-form">
-          <label for="nickname">昵称</label>
-          <input id="nickname" name="nickname" maxlength="16" placeholder="输入你的昵称" autocomplete="nickname" required>
-          <button class="button button-primary" type="submit" value="create">创建聊天室</button>
-          <div class="join-fields">
-            <label for="invite">已有同学邀请？</label>
-            <input id="invite" name="invite" maxlength="512" placeholder="粘贴邀请链接或邀请码" autocomplete="off" spellcheck="false" aria-describedby="lobby-feedback">
-            <button class="button button-outline" type="submit" value="join">加入聊天室</button>
-          </div>
-          <p id="lobby-feedback" class="feedback" role="status"></p>
-        </form>
-        <noscript><p class="feedback">聊天室需要启用 JavaScript 才能使用。</p></noscript>
+  <main class="layout">
+    <aside class="sidebar" aria-label="动态导航">
+      <nav class="rail">
+        <a class="rail-current" href="#timeline" aria-current="page">动态首页</a>
+        <a href="#topics">话题筛选</a>
+        <button class="button button-accent open-composer" type="button">发动态</button>
+      </nav>
+    </aside>
+
+    <section id="timeline" class="timeline" aria-labelledby="timeline-title">
+      <div class="timeline-title">
+        <div><h1 id="timeline-title">同学动态</h1><p>看看同学们最近在分享什么。</p></div>
+        <button id="refresh" type="button" class="button button-light">刷新</button>
       </div>
-      <figure class="campus-photo">
-        <img src="./assets/chongsi.webp" alt="徐汇中学崇思楼的红砖外墙与校园树影" width="1300" height="861">
-        <figcaption>徐汇中学 · 崇思楼旧影</figcaption>
-      </figure>
+
+      <section id="composer" class="card composer" aria-labelledby="compose-title">
+        <h2 id="compose-title">分享一条动态</h2>
+        <form id="compose-form">
+          <label class="visually-hidden" for="draft">动态正文</label>
+          <textarea id="draft" required maxlength="280" rows="3" placeholder="今天有什么想分享的？"></textarea>
+          <div class="compose-actions">
+            <div class="topic-select">
+              <label for="post-topic">话题</label>
+              <select id="post-topic" name="topic">
+                <option>日常</option><option>学习</option><option>兴趣</option><option>活动</option>
+              </select>
+            </div>
+            <output id="draft-count" for="draft">0/280</output>
+            <button class="button button-accent" type="submit">去 GitHub 发布</button>
+          </div>
+          <p id="compose-feedback" class="compose-note" role="status">动态公开显示，使用 GitHub 账号发布。</p>
+        </form>
+      </section>
+
+      <section aria-labelledby="feed-title">
+        <div class="feed-controls">
+          <h2 id="feed-title">动态广场</h2>
+          <label for="sort" class="visually-hidden">排序方式</label>
+          <select id="sort"><option value="latest">最新</option><option value="hot">本页热门</option></select>
+        </div>
+        <div id="topics" class="topic-tabs" role="group" aria-label="话题筛选">
+          <button type="button" data-topic="" aria-pressed="true">全部</button>
+          <button type="button" data-topic="日常" aria-pressed="false">日常</button>
+          <button type="button" data-topic="学习" aria-pressed="false">学习</button>
+          <button type="button" data-topic="兴趣" aria-pressed="false">兴趣</button>
+          <button type="button" data-topic="活动" aria-pressed="false">活动</button>
+        </div>
+        <p id="feed-status" class="feed-status" role="status">正在读取动态…</p>
+        <div id="posts" class="posts"></div>
+        <button id="load-more" class="button button-light load-more" type="button" hidden>加载更多动态</button>
+        <noscript><p class="feed-status">请启用 JavaScript，或在 <a href="https://github.com/Nolan214343/xuhui-campus/issues">GitHub</a> 浏览动态。</p></noscript>
+      </section>
     </section>
 
-    <section id="chat-room" class="room" aria-labelledby="room-title" hidden>
-      <aside class="room-sidebar" aria-label="房间资料">
-        <div class="room-identity">
-          <h1 id="room-title" tabindex="-1">同学聊天室</h1>
-          <p id="room-reference" class="room-reference"></p>
-          <p class="your-name">你的昵称 <strong id="room-name"></strong></p>
+    <aside class="side-info" aria-label="社区使用方式">
+      <section class="card info-card">
+        <h2>话题</h2>
+        <div class="topic-links" role="group" aria-label="选择话题">
+          <button type="button" data-topic="日常" aria-pressed="false"># 日常</button>
+          <button type="button" data-topic="学习" aria-pressed="false"># 学习</button>
+          <button type="button" data-topic="兴趣" aria-pressed="false"># 兴趣</button>
+          <button type="button" data-topic="活动" aria-pressed="false"># 活动</button>
         </div>
-        <div class="room-invite">
-          <button id="copy-invite" type="button" class="button button-primary">复制邀请链接</button>
-          <p id="copy-feedback" class="feedback" role="status"></p>
-          <details id="invite-details">
-            <summary>查看邀请链接</summary>
-            <label class="sr-only" for="invite-link">邀请链接</label>
-            <input id="invite-link" readonly aria-describedby="copy-feedback">
-            <p class="room-note">双方需要同时在线，刷新或退出会清空此页的消息。</p>
-          </details>
-        </div>
-      </aside>
-
-      <div class="chat-panel">
-        <div class="chat-header">
-          <h2>房间消息</h2>
-          <p id="connection-status" class="connection-status" role="status" data-connected="false"></p>
-        </div>
-        <div class="chat-scroll" id="chat-scroll" tabindex="0" aria-label="聊天记录">
-          <div id="empty-chat" class="empty-chat">
-            <strong id="empty-title">等同学进来</strong>
-            <p id="empty-description">复制邀请链接，发给要一起聊天的同学。</p>
-          </div>
-          <ol id="messages" class="messages" aria-label="消息" aria-live="polite" aria-relevant="additions"></ol>
-        </div>
-        <form id="message-form" class="compose">
-          <label class="sr-only" for="message">聊天消息</label>
-          <div class="compose-row">
-            <textarea id="message" rows="2" maxlength="500" placeholder="输入消息…" required></textarea>
-            <button id="send-message" class="button button-primary" type="submit" disabled>发送</button>
-          </div>
-          <p id="message-feedback" class="compose-note" role="status">回车发送，Shift + 回车换行</p>
-        </form>
-      </div>
-    </section>
+      </section>
+      <section class="access-note">
+        <h2>关于发帖</h2>
+        <p>这是面向同学的非官方社区。动态和评论公开可见，请勿发布手机号、家庭住址等个人信息。</p>
+        <a href="https://github.com/Nolan214343/xuhui-campus/issues" target="_blank" rel="noopener noreferrer">在 GitHub 查看社区</a>
+      </section>
+    </aside>
   </main>
-
-  <footer class="wrap footer">
-    <p>昵称由参与者自行设置。请勿在房间里分享个人敏感信息。</p>
-    <p>崇思楼照片：<a href="https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG">韩笃一</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>，缩放、转码及裁切显示。</p>
-  </footer>
 </body>
 </html>
