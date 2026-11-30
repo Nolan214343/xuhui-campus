@@ -5,10 +5,12 @@ const pageSize = 30;
 const topicNames = ['日常', '学习', '兴趣', '活动'];
 const dateFormat = new Intl.DateTimeFormat('zh-CN', {dateStyle: 'medium', timeStyle: 'short'});
 const byId = id => document.getElementById(id);
-const topicButtons = [...document.querySelectorAll('[data-topic]')];
 const posts = byId('posts');
 const feedStatus = byId('feed-status');
 const draft = byId('draft');
+const composer = byId('composer');
+const filters = byId('filters');
+const filterButton = byId('toggle-filters');
 const refreshButton = byId('refresh');
 const loadMore = byId('load-more');
 const commentsCache = new Map();
@@ -20,6 +22,7 @@ let loadError = '';
 let lastRequest = 0;
 let selectedTopic = '';
 let query = '';
+let sortMode = 'latest';
 
 function node(tag, css, text) {
   const element = document.createElement(tag);
@@ -112,7 +115,7 @@ function profilePicture(post) {
 
 function postCard(post) {
   const url = `${issuesUrl}/${post.number}`;
-  const card = node('article', 'card post');
+  const card = node('article', 'post');
   const header = node('header', 'post-head');
   const byline = node('div', 'byline');
   byline.append(node('strong', '', post.author), timestamp(post.createdAt));
@@ -134,7 +137,8 @@ function postCard(post) {
     comments.setAttribute('aria-expanded', String(!discussion.hidden));
     if (!discussion.hidden) showComments(post, discussion);
   });
-  const likes = externalLink(`赞 ${post.likes} · 去 GitHub`, url);
+  const likes = externalLink(`赞 ${post.likes}`, url);
+  likes.setAttribute('aria-label', `赞 ${post.likes}，在 GitHub 打开动态`);
   likes.title = '打开 GitHub 动态并选择赞同表情';
   actions.append(comments, likes);
   const body = post.body || post.headline;
@@ -144,14 +148,12 @@ function postCard(post) {
 }
 
 function render() {
-  const sortMode = byId('sort').value;
   const visible = entries.filter(post => {
     const searchable = `${post.author}\n${post.headline}\n${post.body}`.toLocaleLowerCase();
     return (!selectedTopic || post.topic === selectedTopic) && (!query || searchable.includes(query));
   });
   if (sortMode === 'hot') visible.sort((a, b) => (b.likes + b.comments) - (a.likes + a.comments) || b.number - a.number);
   posts.replaceChildren(...visible.map(postCard));
-  for (const button of topicButtons) button.setAttribute('aria-pressed', String(button.dataset.topic === selectedTopic));
   loadMore.hidden = !hasMore;
   const noResults = selectedTopic || query ? '已加载的动态中没有匹配结果。' : '还没有动态，来发第一条吧。';
   feedStatus.textContent = loadError || (loading ? '正在读取动态…' : visible.length ? '' : noResults);
@@ -187,31 +189,34 @@ async function load(reset) {
   }
 }
 
-for (const button of document.querySelectorAll('.open-composer')) {
-  button.addEventListener('click', () => draft.focus());
+function showFilters(open) {
+  filters.hidden = !open;
+  filterButton.setAttribute('aria-expanded', String(open));
+  filterButton.textContent = query || selectedTopic || sortMode !== 'latest' ? '筛选中' : '筛选';
 }
-for (const button of topicButtons) {
-  button.addEventListener('click', () => {
-    selectedTopic = button.dataset.topic;
-    render();
-    if (button.closest('.topic-links')) byId('topics').scrollIntoView({block: 'nearest'});
-  });
-}
-byId('sort').addEventListener('change', render);
-byId('search-form').addEventListener('submit', event => {
+
+byId('open-composer').addEventListener('click', () => composer.showModal());
+byId('close-composer').addEventListener('click', () => composer.close());
+filterButton.addEventListener('click', () => showFilters(filters.hidden));
+filters.addEventListener('submit', event => {
   event.preventDefault();
   query = byId('search').value.trim().toLocaleLowerCase();
+  selectedTopic = byId('filter-topic').value;
+  sortMode = byId('sort').value;
+  showFilters(false);
+  filterButton.focus();
   render();
 });
-byId('search').addEventListener('input', event => {
-  if (!event.target.value && query) {
-    query = '';
-    render();
-  }
+filters.addEventListener('reset', () => {
+  query = '';
+  selectedTopic = '';
+  sortMode = 'latest';
+  showFilters(true);
+  render();
 });
 draft.addEventListener('input', () => {
   byId('draft-count').value = `${draft.value.length}/280`;
-  byId('compose-feedback').textContent = '动态公开显示，使用 GitHub 账号发布。';
+  byId('compose-feedback').textContent = '内容将公开显示，请勿发布个人联系方式。';
 });
 byId('compose-form').addEventListener('submit', event => {
   event.preventDefault();

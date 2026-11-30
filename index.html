@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="同学动态，分享校园日常、学习心得、兴趣和活动。">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="徐汇中学同学的非官方动态社区。">
+  <meta name="theme-color" content="#ffffff">
   <title>同学动态</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./feed.mjs"></script>
@@ -12,87 +12,66 @@
 <body>
   <a class="skip-link" href="#timeline">跳到动态</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">同</span><span><strong>同学动态</strong><small>徐汇中学同学社区</small></span></a>
-      <form id="search-form" class="search-form" role="search">
-        <label class="visually-hidden" for="search">搜索动态</label>
-        <input id="search" type="search" maxlength="80" placeholder="搜索动态或作者" autocomplete="off">
-        <button class="button button-light" type="submit">搜索</button>
-      </form>
-      <button class="button button-accent open-composer" type="button">发动态</button>
+    <div class="wrap header-inner">
+      <h1><a href="./">同学动态</a></h1>
+      <button id="open-composer" class="button button-accent" type="button">发动态</button>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="sidebar" aria-label="动态导航">
-      <nav class="rail">
-        <a class="rail-current" href="#timeline" aria-current="page">动态首页</a>
-        <a href="#topics">话题筛选</a>
-        <button class="button button-accent open-composer" type="button">发动态</button>
-      </nav>
-    </aside>
-
-    <section id="timeline" class="timeline" aria-labelledby="timeline-title">
-      <div class="timeline-title">
-        <div><h1 id="timeline-title">同学动态</h1><p>看看同学们最近在分享什么。</p></div>
-        <button id="refresh" type="button" class="button button-light">刷新</button>
+  <main id="timeline" class="wrap timeline" aria-label="动态列表">
+    <div class="feed-bar">
+      <h2>动态</h2>
+      <div class="feed-actions">
+        <button id="refresh" type="button" class="button button-quiet">刷新</button>
+        <button id="toggle-filters" type="button" class="button button-quiet" aria-expanded="false" aria-controls="filters">筛选</button>
       </div>
+    </div>
 
-      <section id="composer" class="card composer" aria-labelledby="compose-title">
-        <h2 id="compose-title">分享一条动态</h2>
-        <form id="compose-form">
-          <label class="visually-hidden" for="draft">动态正文</label>
-          <textarea id="draft" required maxlength="280" rows="3" placeholder="今天有什么想分享的？"></textarea>
-          <div class="compose-actions">
-            <div class="topic-select">
-              <label for="post-topic">话题</label>
-              <select id="post-topic" name="topic">
-                <option>日常</option><option>学习</option><option>兴趣</option><option>活动</option>
-              </select>
-            </div>
-            <output id="draft-count" for="draft">0/280</output>
-            <button class="button button-accent" type="submit">去 GitHub 发布</button>
-          </div>
-          <p id="compose-feedback" class="compose-note" role="status">动态公开显示，使用 GitHub 账号发布。</p>
-        </form>
-      </section>
+    <form id="filters" class="filters" aria-label="筛选动态" hidden>
+      <div class="filter-search">
+        <label class="visually-hidden" for="search">搜索动态或作者</label>
+        <input id="search" type="search" maxlength="80" placeholder="搜索动态或作者" autocomplete="off">
+      </div>
+      <div class="filter-order">
+        <label class="visually-hidden" for="filter-topic">话题</label>
+        <select id="filter-topic"><option value="">全部话题</option><option>日常</option><option>学习</option><option>兴趣</option><option>活动</option></select>
+        <label class="visually-hidden" for="sort">排序方式</label>
+        <select id="sort"><option value="latest">最新</option><option value="hot">本页热门</option></select>
+      </div>
+      <div class="filter-actions">
+        <button class="button button-quiet" type="reset">清空</button>
+        <button class="button button-quiet" type="submit">应用</button>
+      </div>
+    </form>
 
-      <section aria-labelledby="feed-title">
-        <div class="feed-controls">
-          <h2 id="feed-title">动态广场</h2>
-          <label for="sort" class="visually-hidden">排序方式</label>
-          <select id="sort"><option value="latest">最新</option><option value="hot">本页热门</option></select>
-        </div>
-        <div id="topics" class="topic-tabs" role="group" aria-label="话题筛选">
-          <button type="button" data-topic="" aria-pressed="true">全部</button>
-          <button type="button" data-topic="日常" aria-pressed="false">日常</button>
-          <button type="button" data-topic="学习" aria-pressed="false">学习</button>
-          <button type="button" data-topic="兴趣" aria-pressed="false">兴趣</button>
-          <button type="button" data-topic="活动" aria-pressed="false">活动</button>
-        </div>
-        <p id="feed-status" class="feed-status" role="status">正在读取动态…</p>
-        <div id="posts" class="posts"></div>
-        <button id="load-more" class="button button-light load-more" type="button" hidden>加载更多动态</button>
-        <noscript><p class="feed-status">请启用 JavaScript，或在 <a href="https://github.com/Nolan214343/xuhui-campus/issues">GitHub</a> 浏览动态。</p></noscript>
-      </section>
-    </section>
-
-    <aside class="side-info" aria-label="社区使用方式">
-      <section class="card info-card">
-        <h2>话题</h2>
-        <div class="topic-links" role="group" aria-label="选择话题">
-          <button type="button" data-topic="日常" aria-pressed="false"># 日常</button>
-          <button type="button" data-topic="学习" aria-pressed="false"># 学习</button>
-          <button type="button" data-topic="兴趣" aria-pressed="false"># 兴趣</button>
-          <button type="button" data-topic="活动" aria-pressed="false"># 活动</button>
-        </div>
-      </section>
-      <section class="access-note">
-        <h2>关于发帖</h2>
-        <p>这是面向同学的非官方社区。动态和评论公开可见，请勿发布手机号、家庭住址等个人信息。</p>
-        <a href="https://github.com/Nolan214343/xuhui-campus/issues" target="_blank" rel="noopener noreferrer">在 GitHub 查看社区</a>
-      </section>
-    </aside>
+    <p id="feed-status" class="feed-status" role="status">正在读取动态…</p>
+    <div id="posts" class="posts"></div>
+    <button id="load-more" class="button button-quiet load-more" type="button" hidden>加载更多</button>
+    <noscript><p class="feed-status">请启用 JavaScript，或在 <a href="https://github.com/Nolan214343/xuhui-campus/issues">GitHub</a> 浏览动态。</p></noscript>
   </main>
+
+  <footer class="wrap footer">
+    <p>徐汇中学同学社区 · 非校方平台</p>
+  </footer>
+
+  <dialog id="composer" class="composer" aria-labelledby="compose-title">
+    <div class="composer-header">
+      <h2 id="compose-title">发动态</h2>
+      <button id="close-composer" class="button button-quiet" type="button">关闭</button>
+    </div>
+    <form id="compose-form">
+      <label class="visually-hidden" for="draft">动态正文</label>
+      <textarea id="draft" required maxlength="280" rows="4" placeholder="今天有什么想分享的？" autofocus></textarea>
+      <div class="compose-meta">
+        <label class="visually-hidden" for="post-topic">动态话题</label>
+        <select id="post-topic" name="topic"><option>日常</option><option>学习</option><option>兴趣</option><option>活动</option></select>
+        <output id="draft-count" for="draft">0/280</output>
+      </div>
+      <div class="compose-footer">
+        <p id="compose-feedback" role="status">内容将公开显示，请勿发布个人联系方式。</p>
+        <button class="button button-accent" type="submit">去 GitHub 发布</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
