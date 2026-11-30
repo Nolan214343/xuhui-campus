@@ -60,7 +60,7 @@ input::placeholder, textarea::placeholder { color: #686a61; }
 .room-sidebar .button { display: flex; width: 100%; margin-bottom: .7rem; }
 .room-sidebar input { margin-top: .25rem; font-size: .875rem; }
 .room-sidebar .feedback { margin-top: .2rem; }
-.room-sidebar .feedback:empty { display: none; }
+.room-sidebar .feedback:empty { min-height: 0; margin: 0; }
 .room-sidebar summary { width: fit-content; color: var(--brick); font-size: .875rem; cursor: pointer; }
 .room-note { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
 .chat-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(31rem, 75vh, 50rem); border: 1px solid var(--line); border-radius: .55rem; background: var(--white); overflow: hidden; }
