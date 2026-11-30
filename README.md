@@ -1,21 +1,20 @@
-# 汇学 · 徐汇中学校园导览
+# 徐汇中学同学聊天
 
-以公开资料介绍上海市徐汇中学的历史、校园地标与学习活动。网页明确标注为非官方校园介绍。
+同学自建的邀请制文字聊天室。输入昵称后创建房间，把邀请链接分享给同学；对方打开链接填写昵称即可加入。昵称由参与者自行设置。每个人须保持网页在线，消息只显示在本次页面会话中。
 
-## 本地预览
+## 发布和本地预览
 
-直接打开 `index.html`，也可以用 Python 启动仅限本机访问的预览服务。
+GitHub Pages 发布源为 `main` 分支根目录，入口为 `index.html`。网页使用 [Trystero](https://trystero.dev/) 建立浏览器之间的 WebRTC 数据通道；其公共 Nostr 中继交换加密的连接信令。消息在连接后的浏览器之间传输。公共中继连通性与本地网络条件会影响建立连接。
+
+在项目根目录启动本地预览服务。
 
 ```powershell
 pwsh.exe -NoLogo -NoProfile -Command "python -m http.server 8761 --bind 127.0.0.1"
 ```
 
-在项目根目录运行命令后，访问 [本地预览](http://127.0.0.1:8761/)。
+打开 [本地预览](http://127.0.0.1:8761/)，用两组浏览器会话和同一个邀请链接验证双向消息。生产页面必须通过 HTTPS 加载。
 
-## 发布
+## 第三方素材与代码
 
-GitHub Pages 的发布源设为 `main` 分支根目录。页面使用相对路径，可在仓库子路径下访问。将页面和资源更新推送至 `main` 后，GitHub Pages 会部署新的版本。
-
-## 图片授权
-
-`assets/chongsi.webp` 来自韩笃一拍摄的[《Chongsi Building Xuhui High.JPG》](https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG)，以 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授权。本站发布的缩放、转码版本沿用该授权。
+- `assets/chongsi.webp` 由[韩笃一的崇思楼照片](https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG)缩放并转码，沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授权。
+- `assets/vendor/` 内包含 `trystero@0.27.0` 的浏览器 ESM 包及其依赖许可。包由 esbuild 编译，页面直接从本仓库加载。

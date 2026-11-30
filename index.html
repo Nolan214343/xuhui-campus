@@ -3,150 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从徐汇公学到今日校园，了解上海市徐汇中学的校史、崇思楼、校园生活与公开资讯。">
-  <meta name="theme-color" content="#f6f2ea">
-  <title>汇学 · 徐汇中学校园导览</title>
+  <meta name="description" content="徐汇中学同学聊天。用昵称创建聊天房，或通过同学分享的邀请链接加入。">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="referrer" content="no-referrer">
+  <title>徐汇中学同学聊天</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./chat.mjs"></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main-content">跳到正文</a>
+<body>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="汇学校园导览首页">
+      <a class="wordmark" href="./" aria-label="徐汇中学同学聊天首页">
         <span class="mark" aria-hidden="true">汇</span>
-        <span><strong>汇学</strong><small>徐汇中学非官方导览</small></span>
+        <span><strong>徐汇中学同学聊天</strong><small>同学自建 · 非校方平台</small></span>
       </a>
-      <nav aria-label="页面导航">
-        <a href="#history">校史</a>
-        <a href="#campus">校园风貌</a>
-        <a href="#life">校园生活</a>
-        <a href="#visit">位置与资讯</a>
-      </nav>
+      <button id="leave-room" class="button button-outline" type="button" hidden>退出房间</button>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero wrap" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span>上海 · 徐家汇</p>
-        <h1 id="page-title">徐汇中学</h1>
-        <p class="hero-lead">从百年校史，走进今日汇学。</p>
-        <p class="hero-description">1850 年创办的徐汇公学，是今天上海市徐汇中学的前身。红砖拱廊与百年银杏，见证了这所学校在徐家汇的变迁。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#history">阅读校史</a>
-          <a class="button button-outline" href="#campus">浏览校园风貌</a>
-        </div>
+  <main class="wrap">
+    <section id="lobby" class="landing" aria-labelledby="lobby-title">
+      <div class="landing-main">
+        <h1 id="lobby-title">同学聊天室</h1>
+        <p class="intro">取个昵称，建个房间，就能邀请同学来聊。</p>
+        <form id="lobby-form">
+          <label for="nickname">昵称</label>
+          <input id="nickname" name="nickname" maxlength="16" placeholder="输入你的昵称" autocomplete="nickname" required>
+          <button class="button button-primary" type="submit" value="create">创建聊天室</button>
+          <div class="join-fields">
+            <label for="invite">已有同学邀请？</label>
+            <input id="invite" name="invite" maxlength="512" placeholder="粘贴邀请链接或邀请码" autocomplete="off" spellcheck="false" aria-describedby="lobby-feedback">
+            <button class="button button-outline" type="submit" value="join">加入聊天室</button>
+          </div>
+          <p id="lobby-feedback" class="feedback" role="status"></p>
+        </form>
+        <noscript><p class="feedback">聊天室需要启用 JavaScript 才能使用。</p></noscript>
       </div>
-      <figure class="hero-figure">
-        <div class="hero-photo">
-          <img src="./assets/chongsi.webp" alt="徐汇中学崇思楼的红砖外墙、拱形门廊与树影" width="1800" height="1192" fetchpriority="high">
-          <span class="photo-label">崇思楼 <span aria-hidden="true">/</span> 徐家汇</span>
-        </div>
-        <figcaption>崇思楼旧影 · <a href="#photo-credits">摄影与授权</a></figcaption>
+      <figure class="campus-photo">
+        <img src="./assets/chongsi.webp" alt="徐汇中学崇思楼的红砖外墙与校园树影" width="1800" height="1192" fetchpriority="high">
+        <figcaption>徐汇中学 · 崇思楼旧影</figcaption>
       </figure>
     </section>
 
-    <section class="facts" aria-label="学校概况">
-      <dl class="wrap facts-inner">
-        <div><dt>创办年份</dt><dd>1850<span> 年</span></dd></div>
-        <div><dt>学校类型</dt><dd>公办完全中学</dd></div>
-        <div><dt>老校区地址</dt><dd>虹桥路 68 号</dd></div>
-      </dl>
-    </section>
-
-    <section id="history" class="section wrap history" aria-labelledby="history-title">
-      <div class="section-intro">
-        <p class="eyebrow"><span aria-hidden="true"></span>校史</p>
-        <h2 id="history-title">从徐汇公学说起</h2>
-        <p>在近代上海的教育史上，徐汇公学较早采用分科教学。今天，从崇思楼与学校的课程实践中，仍能找到这段历史的线索。</p>
-      </div>
-      <ol class="timeline">
-        <li>
-          <span class="year">1850</span>
-          <div><h3>徐汇公学创办</h3><p>始名圣依纳爵公学，后来也称徐汇公学。学校早期开设数理化、外语和艺术等课程。</p></div>
-        </li>
-        <li>
-          <span class="year">1918</span>
-          <div><h3>崇思楼落成</h3><p>红砖立面和拱廊成为校园的标志。楼旁栽下的银杏，后来也成为校园里的百年古树。</p></div>
-        </li>
-        <li>
-          <span class="year year-text">今天</span>
-          <div><h3>汇学课堂</h3><p>从生命科学、工程实践到江南丝竹，学生可以在不同学科里开展探究与创作。</p></div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="campus" class="campus" aria-labelledby="campus-title">
-      <div class="wrap section campus-inner">
-        <div class="section-intro">
-          <p class="eyebrow"><span aria-hidden="true"></span>校园风貌</p>
-          <h2 id="campus-title">一座楼，一棵树</h2>
-          <p>崇思楼和楼旁的银杏同在老校区。一座是徐汇公学留下的建筑，一棵见证了百余次校园的四季轮转。</p>
+    <section id="chat-room" class="room" aria-labelledby="room-title" hidden>
+      <aside class="room-sidebar" aria-label="房间资料">
+        <div class="room-identity">
+          <h1 id="room-title" tabindex="-1">同学聊天室</h1>
+          <p id="room-reference" class="room-reference"></p>
+          <p class="your-name">你的昵称 <strong id="room-name"></strong></p>
         </div>
-        <div class="campus-stories">
-          <article>
-            <h3>红砖拱廊 · 崇思楼</h3>
-            <p>红砖、石材和拱券构成崇思楼最醒目的外观。它也是徐家汇源历史建筑群的一部分。</p>
-            <a class="text-link" href="https://www.gooood.cn/the-huafa-road-south-campus-of-shanghai-xuhui-high-school-china-by-atelier-deshaus.htm">阅读建筑设计资料</a>
-          </article>
-          <article>
-            <h3>四季轮转 · 百年银杏</h3>
-            <p>银杏位于崇思楼中轴线东侧。如今，学生会在这里观察叶片、写作和绘画，古树也成了户外课堂的一部分。</p>
-            <a class="text-link" href="https://www.xuhui.gov.cn/zfjg_qzfbm_lvhsrglj_bmdt/20260702/574858.html">阅读银杏的故事</a>
-          </article>
+        <div class="room-invite">
+          <button id="copy-invite" type="button" class="button button-primary">复制邀请链接</button>
+          <p id="copy-feedback" class="feedback" role="status"></p>
+          <details id="invite-details">
+            <summary>查看邀请链接</summary>
+            <label class="sr-only" for="invite-link">邀请链接</label>
+            <input id="invite-link" readonly aria-describedby="copy-feedback">
+            <p class="room-note">双方需要同时在线，刷新或退出会清空此页的消息。</p>
+          </details>
         </div>
-      </div>
-    </section>
+      </aside>
 
-    <section id="life" class="section wrap" aria-labelledby="life-title">
-      <div class="section-intro life-intro">
-        <p class="eyebrow"><span aria-hidden="true"></span>校园生活</p>
-        <h2 id="life-title">在课堂里动手探索</h2>
-        <p>从学校公开资料里选取三个实例，看看汇学课堂里有哪些实践。</p>
-      </div>
-      <div class="life-grid">
-        <article>
-          <h3>生命科学与工程</h3>
-          <p>学校公开材料介绍了生命科学与工程创新实验空间。高铁模拟、3D 打印等项目把技术问题带进课堂。</p>
-          <a class="text-link" href="https://qzx.xhedu.sh.cn/cms/data/html/doc/2020-07/21/school71/attach/5f1697817581b.pdf">查看学校特色介绍（PDF）</a>
-        </article>
-        <article>
-          <h3>国乐与艺术</h3>
-          <p>从江南丝竹到书画，学校曾开设民乐合奏、油画等特色课程，并组织国乐团、合唱团和书画团等学生团队。</p>
-          <a class="text-link" href="https://qzx.xhedu.sh.cn/cms/data/html/doc/2020-07/21/school71/attach/5f1697817581b.pdf#page=4">查看艺术课程介绍（PDF）</a>
-        </article>
-        <article>
-          <h3>校园自然笔记</h3>
-          <p>在 2025 学年第一学期的生物学科竞赛中，初中生走进校园观察植物，并用自然笔记或微视频记录发现。</p>
-          <a class="text-link" href="https://www.xuhui.gov.cn/zfjg_qzfbm_jyj_xyfc/20260116/568416.html">查看徐汇区教育局报道</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="visit" class="visit" aria-labelledby="visit-title">
-      <div class="wrap section visit-inner">
-        <div class="section-intro">
-          <p class="eyebrow"><span aria-hidden="true"></span>位置与资讯</p>
-          <h2 id="visit-title">找到徐汇中学</h2>
-          <address>老校区 · 上海市徐汇区虹桥路 68 号</address>
-          <p>招生、校区安排及参观信息以学校和教育主管部门发布的内容为准。</p>
+      <div class="chat-panel">
+        <div class="chat-header">
+          <h2>房间消息</h2>
+          <p id="connection-status" class="connection-status" role="status" data-connected="false"></p>
         </div>
-        <div class="visit-actions">
-          <a class="button button-primary" href="https://www.openstreetmap.org/way/297060232">在地图上查看老校区</a>
-          <a class="button button-outline" href="https://xhzx.xhedu.sh.cn/">访问徐汇中学官网</a>
+        <div class="chat-scroll" id="chat-scroll" tabindex="0" aria-label="聊天记录">
+          <div id="empty-chat" class="empty-chat">
+            <strong id="empty-title">等同学进来</strong>
+            <p id="empty-description">复制邀请链接，发给要一起聊天的同学。</p>
+          </div>
+          <ol id="messages" class="messages" aria-label="消息" aria-live="polite" aria-relevant="additions"></ol>
         </div>
+        <form id="message-form" class="compose">
+          <label class="sr-only" for="message">聊天消息</label>
+          <div class="compose-row">
+            <textarea id="message" rows="2" maxlength="500" placeholder="输入消息…" required></textarea>
+            <button id="send-message" class="button button-primary" type="submit" disabled>发送</button>
+          </div>
+          <p id="message-feedback" class="compose-note" role="status">回车发送，Shift + 回车换行</p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <div class="footer-main">
-      <div><strong>汇学 · 徐汇中学校园导览</strong><p>非官方校园介绍，依据公开资料整理。</p></div>
-      <a class="text-link" href="#top">回到顶部</a>
-    </div>
-    <p class="footer-sources">校史和地址参考 <a href="https://www.xuhui.gov.cn/zfjg_qzfbm_jyj_bnlx/20240828/542949.html">徐汇区教育局《百年老校》</a> 及 <a href="https://www.xuhui.gov.cn/zfjg_qzfbm_lvhsrglj_bmdt/20260702/574858.html">徐汇区政府公开资料</a>。</p>
-    <p id="photo-credits" class="footer-sources"><a href="https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG">崇思楼照片</a> 由韩笃一拍摄，采用 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> 授权。本站对照片缩放、转码，并根据屏幕裁切显示。</p>
+    <p>昵称由参与者自行设置。请勿在房间里分享个人敏感信息。</p>
+    <p>崇思楼照片：<a href="https://commons.wikimedia.org/wiki/File:Chongsi_Building_Xuhui_High.JPG">韩笃一</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>，缩放、转码及裁切显示。</p>
   </footer>
 </body>
 </html>
